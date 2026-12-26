@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import { getSiteUrl } from "@/lib/app-url";
 import { getSiteContent } from "@/lib/content";
 import CookieBanner from "@/components/ui/CookieBanner";
 
@@ -20,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const siteName = meta.siteName || "";
   const siteDescription = meta.siteDescription || "";
-  const siteUrl = meta.siteUrl || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = getSiteUrl(meta.siteUrl);
   const faviconUrl = meta.faviconUrl || "";
   const ogImageUrl = meta.ogImageUrl || "";
 

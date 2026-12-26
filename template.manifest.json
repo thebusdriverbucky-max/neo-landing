@@ -91,19 +91,7 @@
       "secret": false,
       "scope": "client",
       "valueGroup": "application-origin",
-      "description": "Canonical application origin used for links in booking notifications.",
-      "providerDocsUrl": null,
-      "validation": { "type": "origin", "httpsInProduction": true },
-      "defaultAvailable": false
-    },
-    {
-      "name": "NEXT_PUBLIC_SITE_URL",
-      "required": true,
-      "feature": "core",
-      "secret": false,
-      "scope": "client",
-      "valueGroup": "application-origin",
-      "description": "SEO and sitemap compatibility alias generated from NEXT_PUBLIC_APP_URL.",
+      "description": "Address of the site used for links, emails and search engines.",
       "providerDocsUrl": null,
       "validation": { "type": "origin", "httpsInProduction": true },
       "defaultAvailable": false
@@ -205,13 +193,7 @@
       "defaultAvailable": false
     }
   ],
-  "aliases": [
-    {
-      "canonical": "NEXT_PUBLIC_APP_URL",
-      "aliases": ["NEXT_PUBLIC_SITE_URL"],
-      "policy": "Generate both current runtime names from one buyer-supplied origin until metadata consumers are migrated to the canonical name."
-    }
-  ],
+  "aliases": [],
   "featureRequirements": [
     {
       "feature": "cloudinary-upload",

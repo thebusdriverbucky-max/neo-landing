@@ -31,7 +31,6 @@ jobs:
       ADMIN_PASSWORD: ci-admin-password
       JWT_SECRET: ci-jwt-secret-at-least-32-characters
       NEXT_PUBLIC_APP_URL: http://localhost:3000
-      NEXT_PUBLIC_SITE_URL: http://localhost:3000
       LICENSE_KEY: ci-license
     steps:
       - uses: actions/checkout@v4

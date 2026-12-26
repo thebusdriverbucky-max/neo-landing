@@ -88,6 +88,7 @@ export default function MetaEditor({ initialData }: MetaEditorProps) {
             onChange={(e) => setData({ ...data, siteUrl: e.target.value })}
             placeholder="https://example.com"
           />
+          <p className="text-xs text-neutral-500 mt-1">Leave empty to use the address from NEXT_PUBLIC_APP_URL</p>
         </div>
 
         <div>

@@ -2,7 +2,7 @@ export const defaultContent = {
   meta: {
     siteName: "Business Name",
     siteDescription: "Your business description",
-    siteUrl: "https://example.com",
+    siteUrl: "",
     siteLang: "en",
     faviconUrl: "https://i.imgur.com/udCYp7c.png",
     ogImageUrl: "",
