@@ -94,7 +94,12 @@ separate costs.
 
 ## License Configuration
 
-All configuration values (including `LICENSE_KEY`, `LICENSE_PRODUCT`, or any other license-related keys) will be sent directly to your email address immediately after purchase. Simply paste them into your environment variables when configuring the project!
+Your `LICENSE_KEY` arrives by email right after the purchase. Paste it into your
+environment variables; the license needs no other setting.
+
+The site checks the key with our license server about once an hour. If the
+server cannot be reached, the site keeps working. Without a valid key visitors
+see the page "License Inactive" instead of the site.
 
 ## Project Structure
 

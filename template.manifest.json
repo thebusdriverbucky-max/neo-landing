@@ -37,42 +37,6 @@
       "defaultAvailable": false
     },
     {
-      "name": "LICENSE_SERVER_URL",
-      "required": true,
-      "feature": "core",
-      "secret": false,
-      "scope": "server",
-      "valueGroup": null,
-      "description": "License validation service origin supplied with the template.",
-      "providerDocsUrl": null,
-      "validation": { "type": "url", "protocols": ["https"] },
-      "defaultAvailable": false
-    },
-    {
-      "name": "LICENSE_SERVER_SECRET",
-      "required": false,
-      "feature": "license-local-verification",
-      "secret": true,
-      "scope": "server",
-      "valueGroup": null,
-      "description": "Optional shared secret for local license JWT verification; when absent, requests are validated against the license server.",
-      "providerDocsUrl": null,
-      "validation": { "type": "string", "minLength": 32 },
-      "defaultAvailable": false
-    },
-    {
-      "name": "LICENSE_PRODUCT",
-      "required": true,
-      "feature": "core",
-      "secret": false,
-      "scope": "server",
-      "valueGroup": null,
-      "description": "License product identifier for this template.",
-      "providerDocsUrl": null,
-      "validation": { "type": "literal", "value": "neo-landing" },
-      "defaultAvailable": true
-    },
-    {
       "name": "DATABASE_URL",
       "required": true,
       "feature": "core",
