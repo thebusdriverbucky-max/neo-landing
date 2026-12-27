@@ -16,6 +16,7 @@ export default function LicenseRequiredPage() {
         <div className="p-6 bg-neutral-900 rounded-2xl border border-neutral-800">
           <p className="text-sm text-neutral-500 mb-4">
             If you are the owner of this site, please check your LICENSE_KEY settings in the .env file or contact support.
+            A license covers one domain: contact support to move it.
           </p>
           <a 
             href="mailto:support@ownyourwebsite.app"

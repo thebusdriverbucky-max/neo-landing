@@ -47,6 +47,7 @@ function startSite(server: () => Promise<Response>, key = 'my-key') {
   });
   Object.assign(AbortSignal, { timeout: (ms: number) => { site.patience = ms; } });
   process.env.LICENSE_KEY = key;
+  process.env.NEXT_PUBLIC_APP_URL = 'https://www.client.test';
   const { isLicensed } = moduleLoader({})('lib/license.ts') as {
     isLicensed: (runInBackground: (work: Promise<unknown>) => void) => Promise<boolean>;
   };
@@ -64,7 +65,7 @@ test('without a key the site is closed and nobody is asked', async () => {
 test('a good license is asked about once an hour, and nobody waits for the renewal', async () => {
   const site = startSite(yes);
   assert.equal((await site.visit()).opened, true);
-  assert.deepEqual(site.questions, [{ url: 'https://license-server-phi-eight.vercel.app/api/validate', key: 'my-key', product: PRODUCT }]);
+  assert.deepEqual(site.questions, [{ url: 'https://license-server-phi-eight.vercel.app/api/validate', key: 'my-key', product: PRODUCT, domain: 'https://www.client.test' }]);
 
   mock.timers.tick(59 * MINUTE);
   await site.visit();
