@@ -18,7 +18,7 @@ export default function LicenseRequiredPage() {
             If you are the owner of this site, please check your LICENSE_KEY settings in the .env file or contact support.
           </p>
           <a 
-            href="mailto:support@example.com"
+            href="mailto:support@ownyourwebsite.app"
             className="inline-block w-full py-3 px-4 bg-white text-black font-semibold rounded-xl hover:bg-neutral-200 transition-colors"
           >
             Contact Support
