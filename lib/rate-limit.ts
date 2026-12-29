@@ -129,7 +129,7 @@ function memoryRateLimit(key: string, limit: number, windowMs: number): RateLimi
 /**
  * Distributed fixed-window limiter backed by the Upstash REST API. If neither
  * Upstash variable is set, the deployment must provide the external WAF rules
- * documented in README. Partial configuration and provider failures fall back
+ * documented in docs/security.md. Partial configuration and provider failures fall back
  * to a per-instance in-memory limiter (and show a warning in the admin panel),
  * so a broken Upstash setup neither locks the owner out nor disables limiting.
  */

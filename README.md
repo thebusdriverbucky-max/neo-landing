@@ -1,115 +1,50 @@
-# Neo Landing Template
+# Landing page with bookings and an admin panel
 
-A modern, animated landing page template with an integrated CMS for content management.
+A one-page website for a small business. Visitors see your services and send a booking request. You read the requests and change every text and photo in the admin panel.
 
-## Features
+**[Live demo](https://neo-landing-psi.vercel.app)** (without the admin panel) · **[Get this website](https://www.ownyourwebsite.app/websites/business-landing)** · **[Setup guide](https://www.ownyourwebsite.app/help)**
 
-- 🚀 **Next.js 15 (App Router)**
-- 🎨 **Tailwind CSS** for styling
-- ✨ **Framer Motion** for smooth animations
-- 📝 **Prisma ORM** for database management
-- 🔐 **Admin Panel** for editing content without code changes
-- ☁️ **Cloudinary** for image uploads
-- 🔑 **License System** for license verification
+<p>
+  <img src="docs/images/home.jpg" width="49%" alt="First screen with a large photo, a heading and a booking button">
+  <img src="docs/images/gallery.jpg" width="49%" alt="Photo gallery of the business">
+  <img src="docs/images/admin-content.png" width="49%" alt="Admin panel: editing the texts and photos of the page">
+  <img src="docs/images/admin-messages.png" width="49%" alt="Admin panel: booking requests with name, phone, date and message">
+</p>
 
-## Getting Started
+*Top: what visitors see. Bottom: the admin panel. The business and the data are invented.*
 
-To set up, run, and deploy this project, please refer to our official guides:
+## What it does
 
-1. **First-Step Guide (Start Here):**  
-   [https://www.ownyourwebsite.app/help](https://www.ownyourwebsite.app/help) — Read this first to quickly understand how the template works and get it running.
+- **Everything on one page.** A banner, about, services, a photo gallery, a booking form and contacts.
+- **Booking requests.** Visitors leave a name, phone, email, date and message. You read them in the admin panel and can get an email about each one.
+- **Edit without code.** Texts, photos, services, opening hours and contacts are changed in the admin panel and appear on the site at once.
+- **Photos.** Upload them through your Cloudinary account or paste a link.
+- **Legal pages.** Privacy policy, terms and cookies, with a consent banner.
+- **Ready for phones and search engines.** The title, description, icon and link preview are set in the admin panel, and the sitemap is built in.
 
-2. **Deployment Guide:**  
-   [https://www.ownyourwebsite.app/docs/deploy](https://www.ownyourwebsite.app/docs/deploy) — Step-by-step instructions on deploying your website to production.
+## Getting started
 
-3. **Environment Variables Config:**  
-   [https://www.ownyourwebsite.app/docs/env](https://www.ownyourwebsite.app/docs/env) — Information on which environment variables are required and how to obtain them.
+1. [Buy a license](https://www.ownyourwebsite.app/websites/business-landing). The key arrives by email.
+2. Follow the [deployment guide](https://www.ownyourwebsite.app/docs/deploy?project=landing). The [environment builder](https://www.ownyourwebsite.app/env-builder?project=landing) helps you collect the settings.
+3. Open `/admin`, sign in with your password and replace the sample texts: [first launch](docs/deployment.md#first-launch).
 
-### Supported toolchain
+Need another design or extra features? [Order a custom version](https://www.ownyourwebsite.app/custom-order).
 
-Use Node.js 22 (the exact tested release is recorded in `.nvmrc`) and npm 10.
-Install the committed dependency graph with `npm ci`; keep `package-lock.json`
-with the purchased source. The included Template CI workflow installs from the
-lockfile, runs tests, TypeScript, and lint, rehearses the production database
-build contract on PostgreSQL 16, repeats the safe bootstrap, and rejects
-migration/schema drift.
+## Under the hood
 
-## Database deployment contract
+Next.js 15 (App Router), React 19, TypeScript, PostgreSQL with Prisma, Tailwind CSS 4, Framer Motion, Cloudinary, Resend.
 
-For a new deployment, configure `DATABASE_URL` as the pooled runtime connection
-and `DIRECT_URL` as the direct/unpooled connection to the same database, branch,
-and schema. `DIRECT_URL` does not point to a second database.
+- **Closed admin panel.** One password, checked in constant time, and a signed session in an httpOnly cookie that ends after 24 hours.
+- **Safe form and uploads.** Every field is checked on the server. Photos are accepted only as JPEG, PNG or WebP up to 4 MB, and the storage keys never reach the browser. [Details](docs/security.md)
+- **More than 20 tests** run on every push, together with type checks, lint, a production build on PostgreSQL 16 and a check that migrations match the schema.
+- **Safe updates.** Migrations run during the deploy, and sample content never overwrites what the owner has edited.
 
-The production `build` command generates Prisma Client, applies the committed
-migrations with `prisma migrate deploy`, safely creates the singleton CMS record
-when it is missing, and then builds the app. There is no separate manual
-production seed step. Repeat deployments do not overwrite content edited by the
-owner. The bootstrap can also be run with `npm run db:bootstrap` (or
-`npm run db:seed`).
+## Documentation
 
-The included business details and legal text are placeholders. Replace and
-review them before accepting real booking requests.
+[Deployment](docs/deployment.md) · [Booking form and photo upload](docs/security.md)
 
-The committed baseline migration is for clean databases. If an older deployment
-already created its tables with `prisma db push`, do not run the baseline against
-that database as if it were empty. Back it up and use a maintainer-reviewed
-Prisma baselining procedure after verifying the existing schema.
+## License and support
 
-Use separate Preview and Production databases. Never point Preview at the
-Production database, because each deployment applies migrations to the database
-configured for that environment.
+The code is open to read, but it is not open source: a website that uses it needs a license. One license covers one website. See [LICENSE](LICENSE).
 
-## Booking and upload security
-
-The public booking route validates and normalizes name, phone, email, date, and
-message fields before writing them. User-controlled values are HTML-escaped in
-the optional Resend notification. Configure `ADMIN_EMAIL`, `RESEND_API_KEY`, and
-`EMAIL_FROM` together to enable those notifications; verify the sender/domain in
-Resend before relying on delivery.
-
-The admin upload route accepts JPEG, PNG, and WebP images up to 4 MiB (Vercel
-rejects function request bodies above 4.5 MB). SVG and
-other formats are rejected. Cloudinary credentials are server-only and must not
-use a `NEXT_PUBLIC_*` name.
-
-Production must protect `/api/admin/login` and `/api/booking` with either:
-
-- both `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`; or
-- external hosting/WAF rate-limit rules for those exact paths.
-
-When Upstash is configured, the application uses a distributed fixed-window
-counter. If the Upstash configuration is incomplete or the provider fails, it
-falls back to a per-instance in-memory limit (weaker, but it never locks out
-visitors or the owner) and the admin panel shows a warning with the cause until
-Upstash responds again. Without Upstash, the application assumes the documented
-external WAF protection. Header-based identity trusts only Vercel's managed client-IP
-header, so non-Vercel hosting must provide an equivalent trusted-proxy contract
-or adapt the helper before commercial use. Add CAPTCHA/Turnstile to the booking
-form if the site's abuse profile requires stronger bot protection.
-
-Vercel Hobby is suitable for personal, non-commercial demos and previews. Use a
-commercially permitted Vercel plan or another suitable host for a production
-business site; domain, database, email, storage, and other providers may have
-separate costs.
-
-## License Configuration
-
-Your `LICENSE_KEY` arrives by email right after the purchase. Paste it into your
-environment variables; the license needs no other setting.
-
-The site checks the key with our license server about once an hour. If the
-server cannot be reached, the site keeps working. Without a valid key visitors
-see the page "License Inactive" instead of the site.
-
-A license covers one domain: the first real one the site runs on, taken from
-`NEXT_PUBLIC_APP_URL`. Test addresses such as `localhost`, `*.vercel.app`
-and `*.netlify.app` do not count. Write to support@ownyourwebsite.app to move the
-license to another domain.
-
-## Project Structure
-
-- `app/` - Next.js routes and API
-- `components/sections/` - Landing page sections
-- `components/ui/` - Shared UI components
-- `lib/` - Utilities and configurations (Prisma, Cloudinary, License)
-- `prisma/` - DB schema and seeding scripts
+Questions: [contact form](https://www.ownyourwebsite.app/contact) or [support@ownyourwebsite.app](mailto:support@ownyourwebsite.app).
