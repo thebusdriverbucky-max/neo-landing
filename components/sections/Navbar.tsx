@@ -28,6 +28,9 @@ export default function Navbar({ content }: NavbarProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // On a desktop the header starts transparent over the darkened hero photo, so its text is white until the page is scrolled.
+  const isOverPhoto = !isScrolled && !isMobileMenuOpen;
+
   return (
     <nav
       className={`fixed top-0 left-0 w-full z-50 will-change-transform transition-all duration-300 ${isScrolled || isMobileMenuOpen
@@ -36,7 +39,7 @@ export default function Navbar({ content }: NavbarProps) {
         }`}
     >
       <div className="w-full max-w-7xl mx-auto flex items-center justify-between px-8 md:px-12">
-        <Link href="/" className="text-2xl font-serif font-bold tracking-tighter text-primary flex items-center">
+        <Link href="/" className={`text-2xl font-serif font-bold tracking-tighter text-primary flex items-center transition-colors duration-300 ${isOverPhoto ? "md:text-white" : ""}`}>
           {content.logoImageUrl ? (
             <div className="relative h-8 md:h-10 w-auto aspect-[3/1]">
               <Image
@@ -54,7 +57,7 @@ export default function Navbar({ content }: NavbarProps) {
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className={`hidden md:flex items-center gap-8 ${isOverPhoto ? "text-white" : ""}`}>
           {content.links.map((link) => (
             <Link
               key={link}

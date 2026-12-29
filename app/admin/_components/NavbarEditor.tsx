@@ -59,7 +59,7 @@ export default function NavbarEditor({ initialData }: NavbarEditorProps) {
           <button
             type="button"
             onClick={addLink}
-            className="text-sm text-primary hover:text-primary/80 transition"
+            className="text-sm text-secondary hover:text-secondary/80 transition"
           >
             Add link
           </button>

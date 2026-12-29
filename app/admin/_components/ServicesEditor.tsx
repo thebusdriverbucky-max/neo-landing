@@ -72,7 +72,7 @@ export default function ServicesEditor({ initialData }: ServicesEditorProps) {
             <label className="block text-sm font-medium text-neutral-400">Service List</label>
             <button
               onClick={addItem}
-              className="flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition"
+              className="flex items-center gap-2 text-sm text-secondary hover:text-secondary/80 transition"
             >
               <Plus className="w-4 h-4" /> Add
             </button>

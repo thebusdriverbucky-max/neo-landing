@@ -107,7 +107,7 @@ export default function ImageUpload({
           <label className="w-full max-w-[160px] aspect-square flex flex-col items-center justify-center border-2 border-dashed border-neutral-700 rounded-lg cursor-pointer hover:border-primary transition bg-neutral-800/50">
             <div className="flex flex-col items-center justify-center p-4 text-center">
               {isUploading ? (
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-secondary"></div>
               ) : (
                 <>
                   <Upload className="w-8 h-8 text-gray-400 mb-2" />

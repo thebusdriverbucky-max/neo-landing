@@ -91,7 +91,7 @@ export default function AboutEditor({ initialData }: AboutEditorProps) {
             <label className="block text-sm font-medium text-neutral-400">Statistics</label>
             <button
               onClick={addStat}
-              className="flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition"
+              className="flex items-center gap-2 text-sm text-secondary hover:text-secondary/80 transition"
             >
               <Plus className="w-4 h-4" /> Add
             </button>
